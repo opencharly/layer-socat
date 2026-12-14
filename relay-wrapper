@@ -1,6 +1,6 @@
 #!/bin/sh
 # Relay from eth0 interface to loopback on the same port.
-# Used by port_relay declarations in candy.yml.
+# A candy that needs a relay runs this as a service, one per port.
 PORT="$1"
 if [ -z "$PORT" ]; then
     echo "Usage: relay-wrapper <port>" >&2

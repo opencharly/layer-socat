@@ -4,9 +4,10 @@ A socket-relay tool for OpenCharly images — relays an eth0-bound TCP port to t
 same port on loopback.
 
 The `socat` candy installs the `socat` binary plus `iproute` (the `ip` command)
-and ships the `relay-wrapper` script at `/usr/local/bin/relay-wrapper`. Candies
-that declare `port_relay:` pull it in automatically; the wrapper discovers the
-container's non-loopback IP with `ip -4 addr` and execs
+and ships the `relay-wrapper` script at `/usr/local/bin/relay-wrapper`. A candy
+that needs a relay requires `socat` and runs `relay-wrapper <port>` as a
+`service:`; the wrapper discovers the container's non-loopback IP with
+`ip -4 addr` and execs
 `socat TCP-LISTEN:PORT,bind=ETH_IP,fork TCP:127.0.0.1:PORT`.
 
 ## What it provides
@@ -18,12 +19,12 @@ container's non-loopback IP with `ip -4 addr` and execs
 | Wrapper | `/usr/local/bin/relay-wrapper` |
 | Packages | `socat`, plus `iproute`/`iproute2` (per distro) |
 | Distros | Fedora, Arch, Debian, Ubuntu |
-| Service / port | none — driven by `port_relay:` consumers |
+| Service / port | none — a consuming candy declares the relay service |
 
 ## How to use it
 
-Typically not added directly — it is auto-included when a candy uses
-`port_relay:` in its `charly.yml`. To add it explicitly, pin this repo in a box's
+A candy that needs a relay lists this repository in its `require:` and declares
+the service. To add the tool to a box without a relay, pin this repo in the box's
 `candy:` list:
 
 ```yaml
