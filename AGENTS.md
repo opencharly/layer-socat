@@ -16,7 +16,7 @@ Canonical files:
 
 ## Load these skills first (R0)
 
-- `/charly-infrastructure:socat` — the owning skill. The `port_relay:` consumer
+- `/charly-infrastructure:socat` — the owning skill. The relay consumer
   model, the wrapper's discovery logic, and the distro package mapping. Load
   before editing or troubleshooting the candy.
 - `/charly-image:layer` — the candy authoring reference (`charly.yml` schema,
@@ -41,7 +41,7 @@ Canonical files:
 - Edit the `socat:` candy entity AND the `socat-skill:` skill entity in
   `charly.yml` together. The skill is the projected usage source, so a package or
   path change not mirrored in the skill leaves the corpus stale.
-- The wrapper is the `port_relay:` contract; keep its usage error and its
+- Consuming candies run the wrapper as a service, so it is their contract; keep its usage error and its
   `ip -4 addr` discovery behaviour intact.
 - New behaviour claims belong in the `plan:` as an observable `check:` step, and
   in the skill body.

@@ -30,9 +30,23 @@ my-image:
     - socat
 ```
 
-Typically not added directly. Auto-included when a candy uses `port_relay:` in its `charly.yml`.
+## Relaying a loopback service
 
-**Note:** Chrome no longer uses socat for its DevTools port relay. Chrome now uses a `cdp-proxy` Python supervisord service (see `/charly-selkies:chrome`). Socat is still used by other `port_relay` consumers.
+A service that listens only on `127.0.0.1` is unreachable through a published port. A candy that
+needs it outside requires this candy and runs the wrapper as a `service:`, one per port:
+
+```yaml
+my-app:
+  candy:
+    require:
+      - '@github.com/opencharly/layer-socat:v2026.338.1006'
+    service:
+      - name: relay-18789
+        exec: /usr/local/bin/relay-wrapper 18789
+        enable: true
+        restart: always
+        scope: system
+```
 
 ## Used In Boxes
 
@@ -50,7 +64,7 @@ Use when the user asks about:
 - Port relay setup (eth0 to loopback)
 - socat configuration
 - Exposing loopback-only services
-- The `socat` candy or `port_relay` field
+- The `socat` candy or a `relay-wrapper` service
 
 ## Author + Test References
 

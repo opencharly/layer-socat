@@ -3,8 +3,9 @@ socat:
         description: |
             Relays an eth0-bound TCP port to the same port on loopback via socat
             Installs the socat binary plus iproute (the `ip` command) and ships the
-            relay-wrapper script at /usr/local/bin/relay-wrapper. port_relay: consumers
-            pull this candy in automatically; the wrapper discovers the container's
+            relay-wrapper script at /usr/local/bin/relay-wrapper. A candy that needs a
+            relay requires this candy and runs `relay-wrapper PORT` as a `service:`;
+            the wrapper discovers the container's
             non-loopback IP with `ip -4 addr` and execs
             `socat TCP-LISTEN:PORT,bind=ETH_IP,fork TCP:127.0.0.1:PORT`. Every claim
             below is checkable in a disposable build-scope container: the socat binary
