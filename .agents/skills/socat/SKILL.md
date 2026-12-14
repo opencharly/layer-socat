@@ -33,20 +33,9 @@ my-image:
 ## Relaying a loopback service
 
 A service that listens only on `127.0.0.1` is unreachable through a published port. A candy that
-needs it outside requires this candy and runs the wrapper as a `service:`, one per port:
-
-```yaml
-my-app:
-  candy:
-    require:
-      - '@github.com/opencharly/layer-socat:v2026.338.1006'
-    service:
-      - name: relay-18789
-        exec: /usr/local/bin/relay-wrapper 18789
-        enable: true
-        restart: always
-        scope: system
-```
+needs it outside requires this candy and declares a service whose `exec` is
+`/usr/local/bin/relay-wrapper <port>`, one service per port. The `openclaw-relay` service of the
+`openclaw` candy in `opencharly/layer-openclaw` is a shipped example.
 
 ## Used In Boxes
 
